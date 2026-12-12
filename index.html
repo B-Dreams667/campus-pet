@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>校宠云养 · 一只校园里的猫，被同学一起养大</title>
+<meta name="description" content="校宠云养：选学校、认领一只真实的校园动物，喂它、陪它说话，把拍到的它投稿到全站榜单。投稿经后台人工审核后才会出现在平台上。">
+<meta name="theme-color" content="#FBF6EE">
+<meta property="og:title" content="校宠云养 · 一只校园里的猫，被同学一起养大">
+<meta property="og:description" content="选校、认领、云养，再把拍到的它投稿到全站榜单——投稿要过一道人工审核。">
+<meta property="og:image" content="assets/cpet.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C2410C'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23FBF6EE'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#FBF6EE;
+  --paper-2:#F6EEE2;
+  --surface:#FFFFFF;
+  --ink:#2B2118;
+  --ink-2:#6B5B4C;
+  --ink-3:#9A8B7C;
+  --accent:#C2410C;
+  --accent-deep:#9C3608;
+  --accent-soft:#FDEEE4;
+  --line:#EADFD1;
+  --radius:20px;
+  --pad:clamp(20px,5vw,72px);
+  --maxw:1180px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.14;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+
+/* ---------------- 顶部 ---------------- */
+.nav{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;gap:18px;
+  padding:14px var(--pad);
+  background:rgba(251,246,238,.82);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s var(--ease),background .3s var(--ease);
+}
+.nav.is-stuck{border-bottom-color:var(--line)}
+.brand{font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent-deep)}
+.nav-links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav-links a{
+  text-decoration:none;color:var(--ink-2);font-size:14.5px;
+  padding:7px 12px;border-radius:999px;transition:background .2s,color .2s;
+}
+.nav-links a:hover{background:var(--accent-soft);color:var(--accent)}
+.nav-cta{
+  text-decoration:none;font-size:14.5px;font-weight:600;
+  padding:9px 18px;border-radius:999px;background:var(--ink);color:var(--paper);
+  transition:transform .2s var(--ease),background .2s;
+}
+.nav-cta:hover{transform:translateY(-1px);background:var(--accent)}
+
+/* ---------------- 首屏：画面即界面 ---------------- */
+.hero{
+  position:relative;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);
+  align-items:center;gap:0;
+  padding:clamp(18px,3vw,36px) var(--pad) clamp(36px,5vw,80px);
+  min-height:min(84vh,780px);
+  max-width:var(--maxw);margin:0 auto;
+}
+.hero::before{
+  content:"";position:absolute;inset:auto -20% 10% 30%;height:60%;
+  background:radial-gradient(60% 60% at 50% 50%,rgba(194,65,12,.10),transparent 70%);
+  pointer-events:none;
+}
+.hero-copy{position:relative;z-index:2;max-width:min(560px,47vw)}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent-deep);font-weight:600;margin-bottom:22px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:currentColor;display:block}
+.hero h1{
+  font-size:clamp(36px,4.6vw,68px);
+  letter-spacing:-.035em;
+}
+.hero h1 em{
+  font-style:normal;position:relative;white-space:nowrap;
+}
+.hero h1 em{
+  background:linear-gradient(transparent 64%,rgba(194,65,12,.20) 64%,rgba(194,65,12,.20) 92%,transparent 92%);
+  padding:0 .04em;
+}
+.lede{margin-top:26px;font-size:clamp(16px,1.35vw,19px);color:var(--ink-2);max-width:34em;text-wrap:pretty}
+.actions{margin-top:34px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  text-decoration:none;font-weight:600;font-size:16px;
+  padding:15px 26px;border-radius:999px;
+  background:var(--accent);color:#fff;
+  box-shadow:0 10px 24px -12px rgba(194,65,12,.75);
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease);
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(194,65,12,.8)}
+.btn:active{transform:translateY(0)}
+.btn-ghost{
+  text-decoration:none;font-weight:600;font-size:15.5px;color:var(--ink-2);
+  border-bottom:1px solid var(--line);padding-bottom:2px;
+  transition:color .2s,border-color .2s;
+}
+.btn-ghost:hover{color:var(--accent);border-color:var(--accent)}
+.facts{margin:36px 0 0;padding:0;list-style:none;display:flex;gap:22px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-2)}
+.facts li{display:flex;align-items:center;gap:7px}
+.facts li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.55}
+
+/* 手机框 */
+.hero-media{position:relative;z-index:1;margin-left:-6%;}
+.phone{
+  position:relative;width:clamp(230px,26vw,320px);
+  border-radius:44px;padding:9px;
+  background:linear-gradient(150deg,#3A2E24,#5A4635);
+  box-shadow:0 40px 80px -40px rgba(58,46,36,.55),0 2px 0 rgba(255,255,255,.35) inset;
+}
+.phone img{border-radius:36px;display:block}
+.phone::after{
+  content:"";position:absolute;left:50%;top:16px;transform:translateX(-50%);
+  width:74px;height:18px;border-radius:999px;background:rgba(20,14,10,.85);
+}
+.hero-media .phone{transform:rotate(2.2deg)}
+.float-card{
+  position:absolute;left:-38px;bottom:16%;z-index:3;
+  background:var(--surface);border-radius:16px;padding:12px 16px;
+  box-shadow:0 18px 40px -24px rgba(58,46,36,.5);
+  font-size:13px;color:var(--ink-2);display:grid;gap:4px;
+  animation:float 7s ease-in-out infinite;
+}
+.float-card{display:flex;align-items:center;gap:12px;padding:10px}
+.float-card .proto{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:0 0 auto}
+.float-txt{display:grid;gap:2px}
+.float-card b{color:var(--ink);font-size:14.5px;letter-spacing:-.01em}
+.float-card span{font-size:12px;color:var(--ink-2)}
+@keyframes float{50%{transform:translateY(-9px)}}
+
+/* ---------------- 通用区块 ---------------- */
+.section{padding:clamp(56px,8vw,110px) 0}
+.section--tint{background:var(--paper-2)}
+.section-head{max-width:62ch;margin-bottom:clamp(32px,4vw,56px)}
+.kicker{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-deep);font-weight:600;margin-bottom:16px}
+.section h2{font-size:clamp(27px,3.4vw,44px)}
+.section-head p{margin-top:18px;color:var(--ink-2);font-size:clamp(16px,1.25vw,18px)}
+
+/* 步骤条：不是均分卡片，是一条时间线 */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:8px}
+.flow::before{
+  content:"";position:absolute;left:8%;right:8%;top:27px;height:1px;
+  background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 12px);
+}
+.flow-step{position:relative;padding:0 clamp(8px,1.6vw,22px)}
+.flow-num{
+  width:54px;height:54px;border-radius:50%;
+  display:grid;place-items:center;font-weight:700;font-size:17px;
+  background:var(--paper);border:1px solid var(--line);color:var(--accent);
+  position:relative;z-index:1;
+}
+.section--tint .flow-num{background:var(--paper-2)}
+.flow-step h3{margin-top:18px;font-size:17.5px}
+.flow-step p{margin-top:8px;font-size:14.5px;color:var(--ink-2);line-height:1.65}
+
+/* 交互：三张截图切换 */
+.stage{
+  display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);
+  gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(40px,5vw,64px);
+}
+.tabs{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.tabs button{
+  all:unset;cursor:pointer;display:block;width:100%;
+  padding:18px 20px;border-radius:16px;
+  border:1px solid transparent;
+  transition:background .22s var(--ease),border-color .22s var(--ease),transform .22s var(--ease);
+}
+.tabs button:hover{transform:translateX(3px)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tabs button[aria-selected="true"]{
+  background:var(--surface);border-color:var(--line);
+  box-shadow:0 16px 34px -28px rgba(58,46,36,.55);
+}
+.tabs b{display:block;font-size:16.5px;letter-spacing:-.01em}
+.tabs span{display:block;font-size:14px;color:var(--ink-2);margin-top:4px}
+.tabs button[aria-selected="true"] b{color:var(--accent-deep)}
+.shot-frame{position:relative;display:flex;justify-content:center}
+.shot-frame .phone{width:clamp(220px,24vw,290px);transform:rotate(-1.4deg)}
+.shot-frame .cap{
+  position:absolute;right:-6px;top:-14px;
+  background:var(--ink);color:var(--paper);font-size:12.5px;font-weight:600;
+  padding:7px 13px;border-radius:999px;letter-spacing:.02em;
+}
+#shot{transition:opacity .28s var(--ease),transform .28s var(--ease)}
+#shot.is-swapping{opacity:0;transform:translateY(8px) scale(.985)}
+
+/* 后台审核：整节就是一件证据，截图通栏放大 */
+#review .browser{max-width:1000px;margin:0 auto}
+.browser{
+  border-radius:16px;overflow:hidden;background:var(--surface);
+  border:1px solid var(--line);
+  box-shadow:0 40px 80px -56px rgba(58,46,36,.6);
+}
+.browser-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);background:#FCFAF7}
+.browser-bar i{width:9px;height:9px;border-radius:50%;background:#E4D8C9;display:block}
+.browser-bar span{margin-left:8px;font-size:12px;color:var(--ink-2)}
+.review-points{
+  margin:clamp(30px,4vw,46px) auto 0;padding:0;list-style:none;
+  max-width:1000px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,34px);
+}
+.review-points li{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;align-content:start}
+.review-points .dot{
+  width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;
+}
+.review-points b{font-size:16px}
+.review-points p{font-size:14.5px;color:var(--ink-2);margin-top:2px;line-height:1.6}
+
+/* 数字 */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:clamp(18px,3vw,34px);margin-top:8px}
+.stat b{display:block;font-size:clamp(32px,3.8vw,50px);font-weight:500;letter-spacing:-.03em;line-height:1}
+.stat > span{display:block;margin-top:10px;font-size:13.5px;color:var(--ink);font-weight:600}
+.stat b .unit{display:inline;font-size:.46em;font-weight:600;margin-left:.1em}
+.stat em{font-style:normal;font-size:12.5px;color:var(--ink-2);display:block;margin-top:3px}
+
+/* 试用 */
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.steps{margin:26px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:16px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:12px;font-size:15px;color:var(--ink-2);text-wrap:pretty}
+.steps li::before{
+  content:counter(s);width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;font-size:13px;font-weight:700;
+  color:var(--accent);background:var(--accent-soft);
+}
+.steps b{color:var(--ink)}
+.card-note{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(20px,3vw,30px);
+}
+.card-note h3{font-size:16.5px;margin-bottom:6px}
+.card-note p{font-size:14px;color:var(--ink-2)}
+table.accounts{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+table.accounts th,table.accounts td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
+table.accounts th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+table.accounts td.mono{font-size:13.5px}
+.hint{margin-top:16px;font-size:13px;color:var(--ink-2)}
+
+/* 页脚 */
+footer{padding:clamp(40px,6vw,70px) 0 clamp(46px,7vw,80px);border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.foot p{font-size:13.5px;color:var(--ink-2)}
+.foot b{color:var(--ink)}
+
+/* 进入动效：只有首屏做入场；其余内容默认可见（截图、打印、无 JS 都不会空白） */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero-copy>*{animation:rise .72s var(--ease) both}
+.hero-copy h1{animation-delay:.06s}
+.hero-copy .lede{animation-delay:.14s}
+.hero-copy .actions{animation-delay:.22s}
+.hero-copy .facts{animation-delay:.3s}
+.hero-media{animation:rise .9s var(--ease) .1s both}
+@media (prefers-reduced-motion:reduce){
+  .hero-copy>*,.hero-media{animation:none}
+  .float-card{animation:none}
+  html{scroll-behavior:auto}
+}
+
+/* 窄屏 */
+@media (max-width:920px){
+  .hero{grid-template-columns:1fr;gap:36px;text-align:left;padding-top:12px}
+  .hero-copy{max-width:100%}
+  .nav-cta{margin-left:auto}
+  .hero{min-height:auto;padding-bottom:28px}
+  .hero-media{margin-left:0;justify-self:center}
+  .hero-media .phone{transform:rotate(1.2deg)}
+  .float-card{left:auto;right:-8px;bottom:8%}
+  .flow{grid-template-columns:1fr 1fr;gap:28px 0}
+  .flow::before{display:none}
+  .stage,.try{grid-template-columns:1fr}
+  .review-points{grid-template-columns:1fr 1fr}
+  .shot-frame{order:-1}
+  .tabs{flex-direction:row;overflow:auto;gap:8px;padding-bottom:4px}
+  .tabs button{padding:12px 14px;white-space:nowrap}
+  .tabs span{display:none}
+  .nav-links{display:none}
+}
+@media (max-width:1240px){.hero h1 .br-wide{display:none}}
+@media (max-width:560px){
+  .flow{grid-template-columns:1fr}
+  .review-points{grid-template-columns:1fr}
+  .eyebrow{letter-spacing:.04em;font-size:12px}
+  .hero h1{font-size:clamp(30px,8.4vw,40px)}
+  .hero h1{font-size:clamp(31px,9vw,44px)}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="brand">校宠<span>云养</span></div>
+  <div class="nav-links">
+    <a href="#how">它怎么运转</a>
+    <a href="#review">后台怎么把关</a>
+    <a href="#numbers">规模</a>
+  </div>
+  <a class="nav-cta" href="dist/campuspet.apk" download>获取安装包</a>
+</nav>
+
+<!-- ============ 首屏 ============ -->
+<header class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Android · 校园宠物云养</p>
+    <h1>一只校园里的<em>猫</em>，<br>被同学一起养大。</h1>
+    <p class="lede">
+      选自己的学校，认领一只真实的校园动物，每天喂它、陪它说话；把你拍到的它投稿上来，审核通过后进入全站榜单。
+    </p>
+    <div class="actions">
+      <a class="btn" href="dist/campuspet.apk" download>获取安装包
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="btn-ghost" href="#review">看看后台怎么把关 →</a>
+    </div>
+    <ul class="facts">
+      <li>真实校宠</li>
+      <li>拍照投稿</li>
+      <li>人工审核后上架</li>
+    </ul>
+  </div>
+
+  <div class="hero-media">
+    <figure class="phone" style="margin:0">
+      <img src="assets/share.jpg" width="760" height="1647" alt="校园萌宠发现：双列瀑布流展示同学们投稿并审核通过的真实校园动物照片" fetchpriority="high">
+    </figure>
+    <div class="float-card">
+      <img class="proto" src="assets/proto.jpg" width="320" height="320" alt="校园里的一只真实橘猫，它是这只云宠的原型">
+      <div class="float-txt">
+        <b>原型 · 奶黄</b>
+        <span>清华 · 图书馆门口</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 它怎么运转 ============ -->
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">四步，一条线</p>
+      <h2>它不只是一个养成游戏</h2>
+      <p>云端那只动物有真实的原型——校园里某只猫、某条狗、某只天鹅。你在 App 里做的事，最后都会落回这只真实的动物身上。</p>
+    </div>
+
+    <div class="flow reveal">
+      <div class="flow-step">
+        <div class="flow-num">01</div>
+        <h3>选学校</h3>
+        <p>按高校认领。榜单、地图、同学都按学校划分，换学校就是换一个世界。</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">02</div>
+        <h3>云养一只</h3>
+        <p>喂食、陪聊、看它长大。外观按你的选择确定性生成，同一只猫在谁手机上都一样。</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">03</div>
+        <h3>拍到的它，投上来</h3>
+        <p>在校园里遇见它，拍张照或录段视频投稿：图片、视频、地点、时间，一起提交。</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">04</div>
+        <h3>审核后上架</h3>
+        <p>投稿不是直接发布。后台先看内容，通过之后才进入全站榜单和这所学校的动态。</p>
+      </div>
+    </div>
+
+    <div class="stage reveal">
+      <ul class="tabs" role="tablist" aria-label="功能切换">
+        <li><button role="tab" aria-selected="true" data-shot="cpet" data-cap="我的云宠" data-alt="我的云宠界面：云养动物的成长与对话">
+          <b>每天陪它一会儿</b><span>喂食有上限、经验逐级累积；虚拟形象由你生成，原型是校园里真实的那只。</span>
+        </button></li>
+        <li><button role="tab" aria-selected="false" data-shot="video" data-cap="视频" data-alt="视频页：播放同学上传的校园动物视频">
+          <b>拍到的它，攒成了视频</b><span>视频同样走上传与审核，通过后可以在这里连着看。</span>
+        </button></li>
+        <li><button role="tab" aria-selected="false" data-shot="share" data-cap="校园萌宠发现" data-alt="校园萌宠发现：双列瀑布流展示审核通过的真实校园动物照片">
+          <b>看遍这所学校的它</b><span>通过审核的投稿进入瀑布流，按热度排，也按高校筛。</span>
+        </button></li>
+      </ul>
+      <div class="shot-frame">
+        <figure class="phone" style="margin:0">
+          <img id="shot" src="assets/cpet.jpg" width="760" height="1647" alt="我的云宠界面：云养动物的成长与对话">
+        </figure>
+        <span class="cap" id="cap">我的云宠</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 后台把关 ============ -->
+<section class="section section--tint" id="review">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">审核是必经的一步</p>
+      <h2>投稿要过一道人工审核</h2>
+      <p>用户传上来的每一张图、每一段视频都先进待审队列；后台看到的，就是用户上传的那张原图，看完再决定它能不能出现在平台上。</p>
+    </div>
+
+    <figure class="browser" style="margin:0">
+      <div class="browser-bar"><i></i><i></i><i></i><span>127.0.0.1:8788/console · 运营后台 · 内容审核</span></div>
+      <img src="assets/console-review.jpg" width="900" height="720"
+           alt="运营后台的内容审核页：当前待审 1 条，是一张校园橘猫的照片，卡片下方是「通过（放入平台）」与「驳回」两个按钮">
+    </figure>
+
+    <ol class="review-points">
+      <li><span class="dot">1</span><div><b>先看原图</b><p>待审队列里直接是那张照片或那段视频，点开可以看原图再判断。</p></div></li>
+      <li><span class="dot">2</span><div><b>通过，或者驳回</b><p>通过后进入这所学校的动态与该宠物的时间线；驳回只留在投稿人自己的记录里，附理由，可以补正重提。</p></div></li>
+      <li><span class="dot">3</span><div><b>谁可以审</b><p>由权限点 <span class="mono">content.review</span> 决定：超级管理员、运营、审核员三个角色有；审核员账号看不到用户管理。</p></div></li>
+      <li><span class="dot">4</span><div><b>每一步都留痕</b><p>审核动作写进审计日志，后台可以按管理员、时间、目标逐条回查。</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 数字 ============ -->
+<section class="section" id="numbers">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">按上市后的流量设计</p>
+      <h2>先按大规模搭，再谈流量</h2>
+      <p>上线后要面对的，是一所学校几万人、全国几百所高校同时在线。下面每一项都是照着这个量级做的取舍——标的是设计基准与工程事实，不是当前的访问量。</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <b>百万级</b><span>日活设计基准</span><em>网关无状态，加机器即扩容</em>
+      </div>
+      <div class="stat">
+        <b class="mono">4<span class="unit">类</span></b><span>基础设施可独立替换</span><em>数据库 / 缓存 / 队列 / 对象存储</em>
+      </div>
+      <div class="stat">
+        <b class="mono">100<span class="unit">%</span></b><span>投稿人工审核</span><em>机审前置，全量覆盖</em>
+      </div>
+      <div class="stat">
+        <b class="mono">0</b><span>服务端运行时依赖</span><em>只用 Node 自带能力，部署与供应链最轻</em>
+      </div>
+      <div class="stat">
+        <b class="mono">46<span class="unit">MB</span></b><span>离线可用的安装包</span><em>资源随包，弱网也能先看</em>
+      </div>
+    </div>
+
+    <p class="hint" style="max-width:60ch;margin-top:clamp(26px,3.4vw,40px)">
+      写在这里的是设计基准和工程事实；真实流量上线后由监控面板给出，不在介绍页里估算。
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <b>校宠云养</b>
+      <p style="margin-top:6px">校园宠物云养社区 · 本地演示版本</p>
+    </div>
+    <p>页面里的截图与数字都来自这套代码的实际运行结果。</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* 顶部导航：滚动后才出边界线 */
+  var nav = document.getElementById('nav');
+  var onScroll = function () { nav.classList.toggle('is-stuck', window.scrollY > 8); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* 区块进入 */
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* 功能切换：换截图 + 换角标 */
+  var shot = document.getElementById('shot');
+  var cap = document.getElementById('cap');
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.tabs button'));
+  var timer = null;
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.getAttribute('aria-selected') === 'true') return;
+      buttons.forEach(function (b) { b.setAttribute('aria-selected', String(b === btn)); });
+      var next = 'assets/' + btn.dataset.shot + '.jpg';
+      /* 预加载，避免切换时闪白 */
+      var img = new Image();
+      img.onload = function () {
+        shot.classList.add('is-swapping');
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          shot.src = next;
+          shot.alt = btn.dataset.alt || '';
+          cap.textContent = btn.dataset.cap || '';
+          shot.classList.remove('is-swapping');
+        }, 170);
+      };
+      img.src = next;
+    });
+  });
+})();
+</script>
+</body>
+</html>
